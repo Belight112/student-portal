@@ -1,0 +1,19 @@
+# Ignore Python files
+*.pyc
+__pycache__/
+
+# Ignore database and secrets
+db.sqlite3
+.env
+
+# Ignore virtual environments
+venv/
+env/
+
+# Ignore media uploads
+media/
+
+# Ignore system files and IDE files
+.DS_Store
+.vscode/
+*.log
