@@ -1,0 +1,105 @@
+{% extends 'students/base.html' %}
+
+{% block title %}Dashboard - Student Portal{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">Welcome, {{ student.full_name }} 👋</h2>
+
+    <!-- 📢 Announcements -->
+    <div class="card mb-4">
+        <div class="card-header bg-info text-white">
+            <strong>📢 Announcements</strong>
+        </div>
+        <div class="card-body">
+            {% if announcements %}
+                <ul class="list-group">
+                    {% for announcement in announcements %}
+                        <li class="list-group-item">
+                            <strong>{{ announcement.title }}</strong><br>
+                            {{ announcement.message }}<br>
+                            <small class="text-muted">Posted: {{ announcement.created_at|date:"M d, Y H:i" }}</small>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="text-muted">No announcements available.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- 📚 Course Materials -->
+    <div class="card mb-4">
+        <div class="card-header bg-success text-white">
+            <strong>📚 Course Materials</strong>
+        </div>
+        <div class="card-body">
+            {% if materials %}
+                <ul class="list-group">
+                    {% for material in materials %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            {{ material.title }}
+                            <a href="{{ material.file.url }}" class="btn btn-sm btn-outline-primary" download>Download</a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="text-muted">No materials uploaded yet.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- 📝 Assignments -->
+    <div class="card mb-4">
+        <div class="card-header bg-warning text-dark">
+            <strong>📝 Your Assignments</strong>
+        </div>
+        <div class="card-body">
+            {% if assignments %}
+                <ul class="list-group">
+                    {% for assignment in assignments %}
+                        <li class="list-group-item">
+                            {{ assignment.title }}<br>
+                            <small class="text-muted">Uploaded: {{ assignment.uploaded_at|date:"M d, Y H:i" }}</small>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="text-muted">You have not uploaded any assignments.</p>
+            {% endif %}
+            <a href="{% url 'upload_assignment' %}" class="btn btn-sm btn-primary mt-3">Upload Assignment</a>
+        </div>
+    </div>
+
+    <!-- 🧾 Results -->
+    <div class="card mb-4">
+        <div class="card-header bg-secondary text-white">
+            <strong>🧾 Your Results</strong>
+        </div>
+        <div class="card-body">
+            {% if results %}
+                <table class="table table-bordered table-striped">
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Score</th>
+                            <th>Remarks</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for result in results %}
+                            <tr>
+                                <td>{{ result.subject }}</td>
+                                <td>{{ result.score }}</td>
+                                <td>{{ result.remarks }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p class="text-muted">No results available yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

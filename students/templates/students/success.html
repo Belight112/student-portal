@@ -1,0 +1,11 @@
+<!-- students/templates/students/success.html -->
+{% extends 'students/base.html' %}
+{% block title %}Registration Successful{% endblock %}
+
+{% block content %}
+<div class="text-center mt-5">
+    <h2 class="text-success">🎉 Registration Successful!</h2>
+    <p>You can now log in to access your dashboard.</p>
+    <a href="{% url 'login' %}" class="btn btn-primary">Go to Login</a>
+</div>
+{% endblock %}

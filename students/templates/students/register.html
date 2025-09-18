@@ -1,0 +1,15 @@
+<!-- students/templates/students/register.html -->
+{% extends 'students/base.html' %}
+{% block title %}Register{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Student Registration</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-success">Register</button>
+    <a href="{% url 'login' %}" class="btn btn-link">Already have an account? Login</a>
+   
+
+</form>
+{% endblock %}
