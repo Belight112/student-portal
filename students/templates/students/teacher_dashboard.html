@@ -1,0 +1,25 @@
+{% extends 'students/base.html' %}
+
+{% block title %}Teacher Dashboard{% endblock %}
+
+{% block content %}
+<h3>Welcome, {{ teacher.full_name }}</h3>
+<hr>
+<h4>All Assignments</h4>
+<ul>
+    {% for assignment in assignments %}
+        <li>{{ assignment.title }} - {{ assignment.student.full_name }}</li>
+    {% empty %}
+        <li>No assignments found.</li>
+    {% endfor %}
+</ul>
+
+<h4>Student Results</h4>
+<ul>
+    {% for result in results %}
+        <li>{{ result.student.full_name }} - {{ result.course_name }}: {{ result.grade }}</li>
+    {% empty %}
+        <li>No results available.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

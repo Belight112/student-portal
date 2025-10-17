@@ -4,12 +4,14 @@
 
 {% block content %}
 <h2 class="mb-4">Student Login</h2>
-<form method="post">
+<form method="post" action="{% url 'login' %}">
     {% csrf_token %}
     {{ form.as_p }}
+
     {% if error %}
         <div class="alert alert-danger">{{ error }}</div>
     {% endif %}
+
     <button type="submit" class="btn btn-primary">Login</button>
 </form>
 {% endblock %}

@@ -4,12 +4,23 @@
 
 {% block content %}
 <h2 class="mb-4">Student Registration</h2>
-<form method="post">
+<form method="post" action="{% url 'register' %}">
     {% csrf_token %}
     {{ form.as_p }}
-    <button type="submit" class="btn btn-success">Register</button>
-    <a href="{% url 'login' %}" class="btn btn-link">Already have an account? Login</a>
-   
 
+    {% if form.errors %}
+        <div class="alert alert-danger">
+            <ul>
+            {% for field in form %}
+                {% for error in field.errors %}
+                    <li><strong>{{ field.label }}:</strong> {{ error }}</li>
+                {% endfor %}
+            {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <button type="submit" class="btn btn-success">Register</button>
 </form>
+<a href="{% url 'login' %}" class="btn btn-link">Already have an account? Login</a>
 {% endblock %}

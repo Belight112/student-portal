@@ -1,0 +1,13 @@
+<!-- students/templates/students/upload.html -->
+{% extends 'students/base.html' %}
+{% block title %}Upload Assignment{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Upload Assignment</h2>
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-success">Upload</button>
+    <a href="{% url 'dashboard' %}" class="btn btn-secondary">Back to Dashboard</a>
+</form>
+{% endblock %}
